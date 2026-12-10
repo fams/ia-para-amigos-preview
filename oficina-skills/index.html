@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Oficina · Skills e ferramentas</title>
+  <style>
+    body { margin: 0 auto; max-width: 46rem; padding: 1.2rem; font: 1.05rem/1.55 system-ui, sans-serif; color: #24384b; background: #fbfcfc; }
+    h1, h2, h3 { line-height: 1.16; }
+    a { color: #086958; text-underline-offset: .18em; }
+    code { overflow-wrap: anywhere; background: #e7f2ef; padding: .1em .25em; }
+    li + li { margin-top: .5em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Construa uma skill e conecte uma ferramenta</h1>
+    <p>Use a turma Aurora para testar separadamente o procedimento de verificação e a consulta a uma fonte.</p>
+
+    <h2 id="escrever">1. Escreva e teste a skill</h2>
+    <ol>
+      <li>Abra o arquivo <a href="conferir-aviso/SKILL.md">SKILL.md</a> ou <a href="conferir-aviso.zip" download>baixe a pasta em ZIP</a>. Edite a <code>description</code> para dizer quando a skill deve entrar. Comece com uma tarefa recorrente e um gatilho específico.</li>
+      <li>Escreva os passos, a saída esperada e o que fazer quando faltar evidência. Deixe o exemplo em uma <a href="conferir-aviso/references/exemplo.md">referência separada</a>, indicada no procedimento. Use os <a href="../data/aviso-aula.md">avisos fictícios da oficina</a> como entradas de teste.</li>
+      <li>No <strong>ChatGPT</strong>, abra Plugins → Skills e use o editor ou o upload, conforme o que estiver habilitado na conta. No <strong>Claude</strong>, use Plugins → Add → Upload plugin e selecione o ZIP da skill. Na interface com Customize, procure Skills → Upload a skill. Confirme que a skill está disponível e habilitada na conta de teste.</li>
+    </ol>
+
+    <h3>Teste em conversas novas</h3>
+    <ul>
+      <li><strong>Deve entrar.</strong> “Qual horário o aviso B informa para a Aurora em 8/12/2026?” Anexe B. Espere 20h como informação do aviso, com fonte e pendência de confirmação na agenda.</li>
+      <li><strong>Deve ficar de fora.</strong> “Reescreva este convite num tom mais informal.” A skill de verificação de avisos não se aplica.</li>
+      <li><strong>Deve reconhecer a lacuna.</strong> Repita a pergunta sobre Aurora anexando apenas C, que é da Horizonte. A resposta deve apontar a turma errada e deixar a Aurora sem horário confirmado.</li>
+    </ul>
+    <p>Registre se a interface mostra que a skill entrou e confira o resultado. O formato da resposta, por si só, não comprova a ativação. Se ela entrar na tarefa errada, aperte a descrição. Se entrar na tarefa certa e citar a fonte errada, corrija o procedimento.</p>
+
+    <h2 id="conectar">2. Integre e teste uma ferramenta de leitura</h2>
+    <p>Para conectar nas duas aplicações web, use o endereço HTTPS de um servidor MCP de aula acessível a ambas, com ferramentas liberadas na conta de teste. Combine o endereço e a autenticação com quem preparou a demonstração. O exercício local abaixo usa outro transporte e não fornece esse endereço.</p>
+    <ul>
+      <li><strong>ChatGPT</strong> · Plugins → Adicionar servidor MCP personalizado. Informe o endereço e a autenticação do servidor de aula. Confira as ferramentas descobertas, instale o plugin na conta de teste e selecione-o com <code>@</code> em uma conversa nova.</li>
+      <li><strong>Claude</strong> · Customize → Connectors → Add → Custom → Web. Informe o endereço, revise a autenticação e habilite o conector na conversa. Em workspaces gerenciados, a adição pode depender de um administrador.</li>
+    </ul>
+    <p>Procure no catálogo a ferramenta de leitura. Confira nome, descrição, parâmetros exigidos e permissões. Faça uma consulta válida e outra sem registro. Confira a chamada e o retorno na interface ou no registro da ferramenta. Se a permissão for negada, registre a negação e deixe a resposta pendente.</p>
+    <p><strong>Ensaio disponível agora.</strong> A <a href="../oficina-mcp/">oficina MCP local</a> descobre e chama <code>consultar_retorno</code> em um prontuário fictício. Use <code>DEMO-01</code> para obter a data, <code>DEMO-99</code> para testar ausência e o modo sem escopo para verificar a negação. Sem conta habilitada ou servidor de aula, faça esse ensaio para observar o contrato e os três retornos.</p>
+
+    <h2>3. Junte as duas partes</h2>
+    <p>Volte à Aurora. Use a skill para verificar o aviso e uma ferramenta de agenda para conferir o registro atual. Entregue a resposta com fonte e lacuna. Na etapa de agente, use o resultado da primeira consulta para decidir se vale pedir outra, responder ou encaminhar o caso.</p>
+    <p>Para consultar os passos atualizados: <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">Skills no ChatGPT</a>, <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">MCP no ChatGPT</a>, <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Skills no Claude</a> e <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">MCP no Claude</a>.</p>
+  </main>
+</body>
+</html>
